@@ -33,6 +33,9 @@ jobs:
           test -f extracted-source/the-immortal/gradlew
           test -f extracted-source/the-immortal/src/main/java/com/theimmortal/TheImmortal.java
 
+      - name: Apply 1.21.11 API compatibility fixes
+        run: python3 tools/fix_1_21_11_compat.py extracted-source/the-immortal
+
       - name: Compile mod
         working-directory: extracted-source/the-immortal
         run: |
