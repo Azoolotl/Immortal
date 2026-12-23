@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "package": "com.theimmortal.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "PlayerEntityModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
