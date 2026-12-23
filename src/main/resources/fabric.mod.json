@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "theimmortal",
+  "version": "${version}",
+  "name": "The Immortal",
+  "description": "An ancient warrior bonded to a demon.",
+  "authors": ["The Immortal Project"],
+  "license": "CC0-1.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.theimmortal.TheImmortal"],
+    "client": ["com.theimmortal.client.TheImmortalClient"]
+  },
+  "mixins": [
+    {
+      "config": "theimmortal.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
