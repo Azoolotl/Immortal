@@ -12,10 +12,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
+      - name: Check out source archive
         uses: actions/checkout@v4
 
-      - name: Set up Java 25 (Loom runtime)
+      - name: Set up Java 25 (required by the configured Fabric Loom)
         uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -24,15 +24,24 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.9.4'
 
-      - name: Build mod
-        run: gradle build --no-daemon
+      - name: Extract actual mod source
+        run: |
+          test -s the-immortal-source.zip
+          unzip -q the-immortal-source.zip -d extracted-source
+          test -f extracted-source/the-immortal/build.gradle
+          test -f extracted-source/the-immortal/gradlew
+          test -f extracted-source/the-immortal/src/main/java/com/theimmortal/TheImmortal.java
 
-      - name: Upload mod JAR
+      - name: Compile mod
+        working-directory: extracted-source/the-immortal
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon --stacktrace
+
+      - name: Upload compiled JAR
         uses: actions/upload-artifact@v4
         with:
-          name: the-immortal-jar
-          path: build/libs/*.jar
+          name: the-immortal-1.21.11-jar
+          path: extracted-source/the-immortal/build/libs/*.jar
           if-no-files-found: error
